@@ -1,0 +1,641 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Cyber Escape Room</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="lock">🔐</div>
+
+        <h1>CYBER ESCAPE ROOM</h1>
+
+        <p>
+            Think. Solve. Unlock. Escape.
+        </p>
+
+    </header>
+
+
+    <!-- START SCREEN -->
+
+    <section id="startScreen"
+             class="screen active">
+
+        <h2>
+            Welcome, Cyber Detective! 🧠
+        </h2>
+
+        <p>
+            Six technical challenges stand between
+            you and the final escape.
+        </p>
+
+
+        <div class="rules">
+
+            <h3>MISSION RULES</h3>
+
+            <p>
+                ✔ Every level contains a technical challenge.
+            </p>
+
+            <p>
+                ✔ Wrong answer → next level will NOT open.
+            </p>
+
+            <p>
+                ✔ Correct answer → next level unlocks.
+            </p>
+
+            <p>
+                ✔ You have 10 minutes.
+            </p>
+
+            <p>
+                ✔ Think carefully before submitting.
+            </p>
+
+        </div>
+
+
+        <button onclick="startGame()">
+
+            START MISSION 🚀
+
+        </button>
+
+    </section>
+
+
+
+    <!-- GAME SCREEN -->
+
+    <section id="gameScreen"
+             class="screen">
+
+
+        <!-- GAME INFORMATION -->
+
+        <div class="game-info">
+
+            <span>
+
+                LEVEL:
+                <b id="levelNumber">1</b>/6
+
+            </span>
+
+
+            <span>
+
+                SCORE:
+                <b id="score">0</b>
+
+            </span>
+
+
+            <span>
+
+                TIME:
+                <b id="timer">10:00</b>
+
+            </span>
+
+        </div>
+
+
+        <!-- MESSAGE -->
+
+        <div id="resultMessage"></div>
+
+
+
+        <!-- ====================== -->
+        <!-- LEVEL 1 -->
+        <!-- ====================== -->
+
+        <div id="level1"
+             class="level">
+
+            <h2>
+                LEVEL 1 — PROGRAMMING 💻
+            </h2>
+
+
+            <div class="question-box">
+
+                <p>
+                    What will be the output of this
+                    Java program?
+                </p>
+
+
+                <pre>
+int x = 5;
+
+for(int i = 1; i <= 3; i++) {
+
+    x = x + i;
+
+}
+
+System.out.println(x);
+                </pre>
+
+
+                <button class="option"
+                        onclick="checkAnswer(1,'wrong')">
+
+                    A. 8
+
+                </button>
+
+
+                <button class="option"
+                        onclick="checkAnswer(1,'wrong')">
+
+                    B. 9
+
+                </button>
+
+
+                <button class="option"
+                        onclick="checkAnswer(1,'correct')">
+
+                    C. 11
+
+                </button>
+
+
+                <button class="option"
+                        onclick="checkAnswer(1,'wrong')">
+
+                    D. 15
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ====================== -->
+        <!-- LEVEL 2 -->
+        <!-- ====================== -->
+
+        <div id="level2"
+             class="level hidden">
+
+            <h2>
+                LEVEL 2 — DBMS 🗄️
+            </h2>
+
+
+            <div class="question-box">
+
+                <p>
+                    Which SQL query correctly displays
+                    students whose marks are greater than 80?
+                </p>
+
+
+                <button class="option"
+                        onclick="checkAnswer(2,'wrong')">
+
+                    A.
+                    SELECT students WHERE marks > 80;
+
+                </button>
+
+
+                <button class="option"
+                        onclick="checkAnswer(2,'correct')">
+
+                    B.
+                    SELECT * FROM students
+                    WHERE marks > 80;
+
+                </button>
+
+
+                <button class="option"
+                        onclick="checkAnswer(2,'wrong')">
+
+                    C.
+                    GET * FROM students
+                    WHERE marks > 80;
+
+                </button>
+
+
+                <button class="option"
+                        onclick="checkAnswer(2,'wrong')">
+
+                    D.
+                    SHOW students marks > 80;
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ====================== -->
+        <!-- LEVEL 3 -->
+        <!-- ====================== -->
+
+        <div id="level3"
+             class="level hidden">
+
+            <h2>
+                LEVEL 3 — COMPUTER NETWORKING 🌐
+            </h2>
+
+
+            <div class="question-box">
+
+                <p>
+                    Which device is mainly used to connect
+                    different networks?
+                </p>
+
+
+                <button class="option"
+                        onclick="checkAnswer(3,'wrong')">
+
+                    A. Hub
+
+                </button>
+
+
+                <button class="option"
+                        onclick="checkAnswer(3,'wrong')">
+
+                    B. Switch
+
+                </button>
+
+
+                <button class="option"
+                        onclick="checkAnswer(3,'correct')">
+
+                    C. Router
+
+                </button>
+
+
+                <button class="option"
+                        onclick="checkAnswer(3,'wrong')">
+
+                    D. Repeater
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ====================== -->
+        <!-- LEVEL 4 -->
+        <!-- ====================== -->
+
+        <div id="level4"
+             class="level hidden">
+
+            <h2>
+                LEVEL 4 — DEBUG THE LOGIC 🧩
+            </h2>
+
+
+            <div class="question-box">
+
+                <p>
+                    You are debugging a login system.
+                    Find the mistake in the JavaScript code:
+                </p>
+
+
+                <pre>
+let password = "Tech123";
+
+if (password = "Tech123") {
+
+    console.log("Access Granted");
+
+} else {
+
+    console.log("Access Denied");
+
+}
+                </pre>
+
+
+                <p>
+                    What is wrong with this code?
+                </p>
+
+
+                <button class="option"
+                        onclick="checkAnswer(4,'wrong')">
+
+                    A.
+                    let cannot be used
+
+                </button>
+
+
+                <button class="option"
+                        onclick="checkAnswer(4,'wrong')">
+
+                    B.
+                    console.log() is incorrect
+
+                </button>
+
+
+                <button class="option"
+                        onclick="checkAnswer(4,'correct')">
+
+                    C.
+                    = should be == or ===
+
+                </button>
+
+
+                <button class="option"
+                        onclick="checkAnswer(4,'wrong')">
+
+                    D.
+                    There is no error
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ====================== -->
+        <!-- LEVEL 5 -->
+        <!-- ====================== -->
+
+        <div id="level5"
+             class="level hidden">
+
+            <h2>
+                LEVEL 5 — ALGORITHMS 🧠
+            </h2>
+
+
+            <div class="question-box">
+
+                <p>
+                    What is the time complexity
+                    of this algorithm?
+                </p>
+
+
+                <pre>
+for(i = 0; i < n; i++)
+
+    print(i);
+                </pre>
+
+
+                <button class="option"
+                        onclick="checkAnswer(5,'wrong')">
+
+                    A. O(1)
+
+                </button>
+
+
+                <button class="option"
+                        onclick="checkAnswer(5,'correct')">
+
+                    B. O(n)
+
+                </button>
+
+
+                <button class="option"
+                        onclick="checkAnswer(5,'wrong')">
+
+                    C. O(n²)
+
+                </button>
+
+
+                <button class="option"
+                        onclick="checkAnswer(5,'wrong')">
+
+                    D. O(log n)
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ====================== -->
+        <!-- LEVEL 6 -->
+        <!-- ====================== -->
+
+        <div id="level6"
+             class="level hidden">
+
+            <h2>
+                LEVEL 6 — CYBERSECURITY 🛡️
+            </h2>
+
+
+            <div class="question-box">
+
+                <p>
+                    You receive an email asking for
+                    your college password and OTP.
+                </p>
+
+
+                <p>
+                    What should you do?
+                </p>
+
+
+                <button class="option"
+                        onclick="checkAnswer(6,'wrong')">
+
+                    A.
+                    Send both immediately
+
+                </button>
+
+
+                <button class="option"
+                        onclick="checkAnswer(6,'wrong')">
+
+                    B.
+                    Reply asking why they need it
+
+                </button>
+
+
+                <button class="option"
+                        onclick="checkAnswer(6,'correct')">
+
+                    C.
+                    Do not share them and verify
+                    through an official channel
+
+                </button>
+
+
+                <button class="option"
+                        onclick="checkAnswer(6,'wrong')">
+
+                    D.
+                    Forward it to friends
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- SUCCESS SCREEN -->
+
+    <section id="successScreen"
+             class="screen">
+
+        <div class="success-icon">
+            🏆
+        </div>
+
+
+        <h2>
+            MISSION COMPLETED!
+        </h2>
+
+
+        <p>
+            You escaped the Cyber Room!
+        </p>
+
+
+        <div class="result">
+
+            <p>
+                FINAL SCORE
+            </p>
+
+
+            <strong id="finalScore">
+                0
+            </strong>
+
+
+            <p>
+                / 60
+            </p>
+
+        </div>
+
+
+        <p class="success-text">
+
+            Excellent! You successfully completed
+            all six technical challenges.
+
+        </p>
+
+
+        <button onclick="location.reload()">
+
+            PLAY AGAIN 🔄
+
+        </button>
+
+    </section>
+
+
+
+    <!-- GAME OVER -->
+
+    <section id="gameOverScreen"
+             class="screen">
+
+        <div class="success-icon">
+            ⏰
+        </div>
+
+
+        <h2>
+            TIME'S UP!
+        </h2>
+
+
+        <p>
+            Your mission has ended.
+        </p>
+
+
+        <div class="result">
+
+            <p>
+                YOUR SCORE
+            </p>
+
+
+            <strong id="gameOverScore">
+                0
+            </strong>
+
+        </div>
+
+
+        <button onclick="location.reload()">
+
+            TRY AGAIN 🔄
+
+        </button>
+
+    </section>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

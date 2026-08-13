@@ -1,0 +1,413 @@
+ * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    background: #050b14;
+
+    color: #e6edf3;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+
+.container {
+
+    width: 90%;
+
+    max-width: 900px;
+
+    margin: 30px auto;
+}
+
+
+/* HEADER */
+
+header {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+}
+
+
+.lock {
+
+    font-size: 55px;
+}
+
+
+header h1 {
+
+    font-size: 38px;
+
+    letter-spacing: 3px;
+
+    margin: 10px 0;
+}
+
+
+header p {
+
+    color: #8b949e;
+
+    font-size: 17px;
+}
+
+
+/* SCREEN */
+
+.screen {
+
+    display: none;
+}
+
+
+.screen.active {
+
+    display: block;
+}
+
+
+/* START SCREEN */
+
+#startScreen {
+
+    background: #0d1117;
+
+    border: 1px solid #30363d;
+
+    border-radius: 15px;
+
+    padding: 35px;
+
+    text-align: center;
+}
+
+
+#startScreen h2 {
+
+    margin-bottom: 15px;
+}
+
+
+.rules {
+
+    background: #161b22;
+
+    border-radius: 10px;
+
+    padding: 20px;
+
+    margin: 25px 0;
+
+    text-align: left;
+}
+
+
+.rules h3 {
+
+    margin-bottom: 15px;
+}
+
+
+.rules p {
+
+    margin: 8px 0;
+
+    color: #c9d1d9;
+}
+
+
+/* BUTTON */
+
+button {
+
+    background: #238636;
+
+    color: white;
+
+    border: none;
+
+    padding: 13px 25px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+
+button:hover {
+
+    transform: scale(1.03);
+
+    opacity: 0.9;
+}
+
+
+/* GAME INFO */
+
+.game-info {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    background: #0d1117;
+
+    border: 1px solid #30363d;
+
+    padding: 15px 20px;
+
+    border-radius: 10px;
+
+    margin-bottom: 15px;
+}
+
+
+/* RESULT MESSAGE */
+
+#resultMessage {
+
+    text-align: center;
+
+    min-height: 45px;
+
+    margin-bottom: 5px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+}
+
+
+.correct-message {
+
+    color: #3fb950;
+
+    background: #0d2818;
+
+    border: 1px solid #238636;
+
+    padding: 12px;
+
+    border-radius: 8px;
+}
+
+
+.wrong-message {
+
+    color: #ff7b72;
+
+    background: #2d0f0f;
+
+    border: 1px solid #f85149;
+
+    padding: 12px;
+
+    border-radius: 8px;
+}
+
+
+/* LEVEL */
+
+.level {
+
+    background: #0d1117;
+
+    border: 1px solid #30363d;
+
+    border-radius: 15px;
+
+    padding: 30px;
+}
+
+
+.hidden {
+
+    display: none;
+}
+
+
+.level h2 {
+
+    margin-bottom: 25px;
+
+    text-align: center;
+
+    font-size: 24px;
+}
+
+
+/* QUESTION BOX */
+
+.question-box {
+
+    background: #161b22;
+
+    border-radius: 12px;
+
+    padding: 25px;
+}
+
+
+.question-box p {
+
+    line-height: 1.6;
+
+    margin-bottom: 15px;
+}
+
+
+/* CODE */
+
+pre {
+
+    background: #050b14;
+
+    padding: 20px;
+
+    border-radius: 8px;
+
+    margin: 20px 0;
+
+    overflow-x: auto;
+
+    color: #79c0ff;
+
+    line-height: 1.6;
+
+    border: 1px solid #30363d;
+}
+
+
+/* OPTIONS */
+
+.option {
+
+    display: block;
+
+    width: 100%;
+
+    margin: 10px 0;
+
+    text-align: left;
+
+    background: #21262d;
+
+    border: 1px solid #30363d;
+}
+
+
+.option:hover {
+
+    background: #30363d;
+}
+
+
+/* SUCCESS & GAME OVER */
+
+#successScreen,
+#gameOverScreen {
+
+    background: #0d1117;
+
+    border: 1px solid #30363d;
+
+    border-radius: 15px;
+
+    padding: 40px;
+
+    text-align: center;
+}
+
+
+.success-icon {
+
+    font-size: 70px;
+
+    margin-bottom: 15px;
+}
+
+
+#successScreen h2,
+#gameOverScreen h2 {
+
+    font-size: 32px;
+
+    margin-bottom: 15px;
+}
+
+
+.result {
+
+    margin: 25px auto;
+
+    background: #161b22;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    max-width: 250px;
+}
+
+
+.result strong {
+
+    display: block;
+
+    font-size: 40px;
+
+    margin-top: 8px;
+}
+
+
+.success-text {
+
+    color: #8b949e;
+
+    margin-bottom: 25px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    header h1 {
+
+        font-size: 25px;
+    }
+
+
+    .game-info {
+
+        font-size: 13px;
+    }
+
+
+    .level {
+
+        padding: 20px;
+    }
+
+}
